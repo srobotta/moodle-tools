@@ -91,6 +91,19 @@ And I change viewport size to "1200x1000"
 And I set the field with xpath "(//select[contains(@class, 'category-percentage')])[2]" to "0.25"
 And I set the field with xpath "//*[text()='Structure']/../..//select" to "0.00"
 
+### Add accessibility steps
+
+This is a sample test case from the developer meeting by Jun Pataleta (2026-11-11):
+
+```
+@javascript @accessibility
+Scenario: Add a category using the keyboard
+  Given I press the tab key
+  And the focused element is "Add a new category" "button"
+  When I press the space key
+  Then I wait until "Other fields" "text" exists
+```
+
 ## Behat test initialization
 
 ### This is not a Behat Testsite
