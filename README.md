@@ -73,6 +73,13 @@ I use this script to synchronize my plugin development from a separate folder
 where the repo is checked out, with my moodle installation where I actually do
 the development and test my changes.
 
+## print_dates_by_language.php
+
+Prints the dates formatted by the setting that is defined in Moodle as it is
+displayed in the logs. A date for each month and in each installed language is
+printed. Also with the --csv argument, the date uses the same format like the
+dates appear in the CSV export.
+
 ## release-plugin.sh
 
 This script can be used to create releases automatically on moodle.org and github.com using
