@@ -20,9 +20,20 @@ and if the file contains several attempts each is drawn as its own series.
 
 ## Usage
 
+The timeline of a user attempt is achieved by the logs that Moodle writes.
+
+![Screenshot of logs](get_logs.png)
+
+1. In a Moodle course go to the test, click the tab *More* and select *Logs*
+2. Select the participant that you want to get the attempts for.
+3. Click on the button *Get these logs*.
+4. Scroll to the bottom and click the *Download* button to fetch the csv file.
+
+Now use that file to issue the following command:
+
 ```sh
-python3 -I quiz_timeline.py logs_IEFI-AS26_20261216-0941.csv
-# -> writes logs_IEFI-AS26_20261216-0941.svg
+python3 -I quiz_timeline.py logs_quiz_attempt_en.csv
+# -> writes logs_quiz_attempt_en.svg
 ```
 
 Options:
