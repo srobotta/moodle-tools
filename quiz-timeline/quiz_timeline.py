@@ -77,6 +77,19 @@ LANGUAGES = {
             "oktober": 10, "november": 11, "dezember": 12,
         },
     },
+    "french": {
+        "columns": {
+            "time": "heure",
+            "event": "nom de l’événement",
+            "description": "description",
+            "ip": "adresse ip",
+        },
+        "months": {
+            "janv.": 1, "févr.": 2, "mars": 3, "avr.": 4, "mai": 5,
+            "juin": 6, "juil.": 7, "août": 8, "sept.": 9, "oct.": 10,
+            "nov.": 11, "déc.": 12,
+        },
+    },
 }
 
 # Derived lookups collected from every configured language.
@@ -106,14 +119,17 @@ def parse_time(value):
 
     Spelled-out month (e.g. German/English long format):
         '26. November 2026, 09:02:46'
+    Spelled-out month, no day period, 2-digit year (e.g. French short format):
+        '26 nov. 26, 09:02:46'
     Numeric day/month/year (e.g. English short format):
         '26/11/26, 08:32:45'  or  '26/11/2026 08:32:45'
     """
     value = value.strip()
 
-    # Spelled-out month name.
+    # Spelled-out month name. The period after the day is optional (German
+    # writes '26.', French writes '26') and the year may be 2- or 4-digit.
     m = re.match(
-        r"(\d{1,2})\.\s*([^\d\s]+)\s+(\d{4})[,\s]+(\d{1,2}):(\d{2}):(\d{2})",
+        r"(\d{1,2})\.?\s+([^\d\s]+)\s+(\d{2,4})[,\s]+(\d{1,2}):(\d{2}):(\d{2})",
         value,
     )
     if m:
@@ -121,7 +137,10 @@ def parse_time(value):
         month = MONTH_NAMES.get(month_name.strip().lower())
         if month is None:
             raise ValueError(f"unknown month name: {month_name!r}")
-        return datetime(int(year), month, int(day), int(hh), int(mm), int(ss))
+        year = int(year)
+        if year < 100:
+            year += 2000
+        return datetime(year, month, int(day), int(hh), int(mm), int(ss))
 
     # Numeric day/month/year (two- or four-digit year, '/' or '.' separators).
     m = re.match(
